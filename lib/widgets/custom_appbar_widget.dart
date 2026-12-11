@@ -7,7 +7,7 @@ class CustomAppbarWidget extends StatelessWidget implements PreferredSizeWidget 
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: Color(0xffFFFFFF),
-      title: Text('Meu treino'),
+      title: const Text('Meu treino'),
       titleTextStyle: TextStyle(
         fontSize: 25,
         color: Colors.black,
