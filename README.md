@@ -168,5 +168,9 @@ Este é um projeto em estágio inicial. Itens já mapeados:
 
 **José Jacsan** — [@JoseJacsanCode](https://github.com/JoseJacsanCode)
 
+## Licença
+
+[MIT License](https://github.com/JoseJacsanCode/exercise-app/blob/main/LICENSE)
+
 
 <p align="center">Feito com Flutter 💙</p>
