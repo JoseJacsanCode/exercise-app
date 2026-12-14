@@ -15,7 +15,7 @@ class CWorkoutPage extends StatelessWidget {
         PillWidget(typeWorkout: 'TREINO C'),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: TitleWidget(title: 'Costas e Bíceps'),
+          child: TitleWidget(title: 'Pernas e Ombros'),
         ),
         SubtitleWidget(subTitle: '5 exercícios - cerca de 50 min'),
         SizedBox(height: 8),
