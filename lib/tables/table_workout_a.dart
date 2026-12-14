@@ -6,30 +6,62 @@ class TableWorkoutA extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DataTable(
-      columns: [
+      columns: const [
         DataColumn(
-          label: const Text(
-            'EXERCÍCIOS',
-            style: TextStyle(color: Color(0xff5E686D)),
-          ),
+          label: Text('EXERCÍCIOS', style: TextStyle(color: Color(0xff5E686D))),
         ),
         DataColumn(
-          label: const Text(
-            'SÉRIES',
-            style: TextStyle(color: Color(0xff5E686D)),
-          ),
+          label: Text('SÉRIES', style: TextStyle(color: Color(0xff5E686D))),
         ),
         DataColumn(
-          label: const Text('REPS', style: TextStyle(color: Color(0xff5E686D))),
+          label: Text('REPS', style: TextStyle(color: Color(0xff5E686D))),
         ),
         DataColumn(
-          label: const Text(
-            'CARGA',
-            style: TextStyle(color: Color(0xff5E686D)),
-          ),
+          label: Text('CARGA', style: TextStyle(color: Color(0xff5E686D))),
         ),
       ],
-      rows: [],
+      rows: [
+        const DataRow(
+          cells: [
+            DataCell(Text('Supino reto', style: TextStyle(fontSize: 15))),
+            DataCell(Text('4', style: TextStyle(fontSize: 15))),
+            DataCell(Text('10', style: TextStyle(fontSize: 15))),
+            DataCell(Text('40 kg', style: TextStyle(fontSize: 15))),
+          ],
+        ),
+        const DataRow(
+          cells: [
+            DataCell(Text('Supino inclinado', style: TextStyle(fontSize: 15))),
+            DataCell(Text('3', style: TextStyle(fontSize: 15))),
+            DataCell(Text('12', style: TextStyle(fontSize: 15))),
+            DataCell(Text('30 kg', style: TextStyle(fontSize: 15))),
+          ],
+        ),
+        const DataRow(
+          cells: [
+            DataCell(Text('Crucifixo', style: TextStyle(fontSize: 15))),
+            DataCell(Text('3', style: TextStyle(fontSize: 15))),
+            DataCell(Text('12', style: TextStyle(fontSize: 15))),
+            DataCell(Text('14 kg', style: TextStyle(fontSize: 15))),
+          ],
+        ),
+        const DataRow(
+          cells: [
+            DataCell(Text('Tríceps testa', style: TextStyle(fontSize: 15))),
+            DataCell(Text('3', style: TextStyle(fontSize: 15))),
+            DataCell(Text('12', style: TextStyle(fontSize: 15))),
+            DataCell(Text('20 kg', style: TextStyle(fontSize: 15))),
+          ],
+        ),
+        const DataRow(
+          cells: [
+            DataCell(Text('Tríceps corda', style: TextStyle(fontSize: 15))),
+            DataCell(Text('3', style: TextStyle(fontSize: 15))),
+            DataCell(Text('15', style: TextStyle(fontSize: 15))),
+            DataCell(Text('25 kg', style: TextStyle(fontSize: 15))),
+          ],
+        ),
+      ],
     );
   }
 }

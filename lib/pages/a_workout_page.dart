@@ -9,24 +9,18 @@ class AWorkoutPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          PillWidget(typeWorkout: 'TREINO A'),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: TitleWidget(title: 'Peito e Tríceps'),
-          ),
-          SubtitleWidget(subTitle: '5 exercícios - cerca de 55 min'),
-          SizedBox(height: 8),
-          Card(
-            elevation: 0,
-            color: Colors.white,
-            child: TableWorkoutA(),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        PillWidget(typeWorkout: 'TREINO A'),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: TitleWidget(title: 'Peito e Tríceps'),
+        ),
+        SubtitleWidget(subTitle: '5 exercícios - cerca de 55 min'),
+        SizedBox(height: 8),
+        Card(elevation: 0, color: Colors.white, child: TableWorkoutA()),
+      ],
     );
   }
 }
