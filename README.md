@@ -1,27 +1,69 @@
 # 💪 Meu Treino — exercise_app
 
-Aplicativo mobile (Flutter) para consultar e acompanhar fichas de treino de academia. A navegação entre os treinos **A**, **B** e **C** é feita por _swipe_ (PageView), com indicador animado e layout limpo em tons claros com destaque verde-limão.
+Aplicativo mobile (Flutter) para consultar fichas de treino de academia. As fichas **A**, **B** e **C** ficam em páginas navegáveis por _swipe_ (`PageView`), com indicador animado e um layout limpo em tons claros com destaque verde-limão.
 
 ---
 
 ## 📱 Sobre
 
-O app exibe uma ficha de treino por página, com o nome do grupo muscular, a quantidade de exercícios, o tempo estimado e uma tabela com **exercícios, séries, repetições e carga**.
+O app exibe uma ficha de treino por página, com o título do treino, a quantidade de exercícios, o tempo estimado e uma tabela com **exercícios, séries, repetições e carga**.
 
-| Página | Treino | Grupo muscular | Situação |
-| :----: | :----: | :------------- | :------- |
-| A | TREINO A | Peito e Tríceps | Layout pronto, tabela sem dados |
-| B | TREINO B | Costas e Bíceps | Layout pronto, tabela sem dados |
-| C | TREINO C | — | Ainda não implementada (`Placeholder`) |
+| Página | Treino | Grupo muscular | Exercícios | Duração estimada |
+| :----: | :----: | :------------- | :--------: | :--------------: |
+| A | TREINO A | Peito e Tríceps | 5 | ~55 min |
+| B | TREINO B | Costas e Bíceps | 5 | ~50 min |
+| C | TREINO C | Pernas e Ombros | 5 | ~50 min |
+
+### Fichas de treino
+
+<details>
+<summary><strong>Treino A — Peito e Tríceps</strong> (5 exercícios, ~55 min)</summary>
+
+| Exercício | Séries | Reps | Carga |
+| :-------- | :----: | :--: | ----: |
+| Supino reto | 4 | 10 | 40 kg |
+| Supino inclinado | 3 | 12 | 30 kg |
+| Crucifixo | 3 | 12 | 14 kg |
+| Tríceps testa | 3 | 12 | 20 kg |
+| Tríceps corda | 3 | 15 | 25 kg |
+
+</details>
+
+<details>
+<summary><strong>Treino B — Costas e Bíceps</strong> (5 exercícios, ~50 min)</summary>
+
+| Exercício | Séries | Reps | Carga |
+| :-------- | :----: | :--: | ----: |
+| Puxada frontal | 4 | 10 | 50 kg |
+| Remada curvada | 3 | 12 | 35 kg |
+| Remada baixa | 3 | 12 | 45 kg |
+| Rosca direita | 3 | 12 | 20 kg |
+| Rosca martelo | 3 | 12 | 12 kg |
+
+</details>
+
+<details>
+<summary><strong>Treino C — Pernas e Ombros</strong> (5 exercícios, ~50 min)</summary>
+
+| Exercício | Séries | Reps | Carga |
+| :-------- | :----: | :--: | ----: |
+| Agachamento | 4 | 10 | 60 kg |
+| Leg press | 4 | 12 | 120 kg |
+| Extensora | 3 | 12 | 40 kg |
+| Desenvolvimento | 3 | 12 | 22 kg |
+| Elevação lateral | 3 | 15 | 8 kg |
+
+</details>
 
 ---
 
 ## ✨ Funcionalidades
 
-- Navegação horizontal entre fichas de treino com `PageView`.
+- Três fichas de treino completas (A, B e C), cada uma com 5 exercícios.
+- Navegação horizontal entre as fichas com `PageView`.
 - Indicador de páginas animado (`smooth_page_indicator` / `WormEffect`).
 - Componentes reutilizáveis: título, subtítulo, _pill_ de identificação e AppBar personalizada.
-- Tabela de exercícios por treino com colunas de **Exercícios**, **Séries**, **Reps** e **Carga**.
+- Tabela de exercícios com colunas de **Exercícios**, **Séries**, **Reps** e **Carga**.
 - Suporte a arraste com mouse, toque e trackpad.
 - Tema visual com fundo `#F5F6F4`, destaque `#C6F432` e texto secundário `#5E686D`.
 
@@ -62,9 +104,9 @@ exercise-app/
 ├── lib/
 │   ├── main.dart                  # Ponto de entrada (MaterialApp)
 │   ├── pages/
-│   │   ├── a_workout_page.dart    # Tela do treino A
-│   │   ├── b_workout_page.dart    # Tela do treino B
-│   │   └── c_workout_page.dart    # Tela do treino C (placeholder)
+│   │   ├── a_workout_page.dart    # Tela do treino A — Peito e Tríceps
+│   │   ├── b_workout_page.dart    # Tela do treino B — Costas e Bíceps
+│   │   └── c_workout_page.dart    # Tela do treino C — Pernas e Ombros
 │   ├── tables/
 │   │   ├── table_workout_a.dart   # DataTable do treino A
 │   │   ├── table_workout_b.dart   # DataTable do treino B
@@ -77,6 +119,7 @@ exercise-app/
 │       └── wrapper_widget.dart    # Scaffold + PageView + indicador
 ├── android/  ios/  linux/  macos/  web/  windows/
 ├── analysis_options.yaml
+├── LICENSE
 ├── pubspec.yaml
 └── README.md
 ```
@@ -91,12 +134,12 @@ flowchart TD
     P --> B[BWorkoutPage]
     P --> C[CWorkoutPage]
     A --> TA[TableWorkoutA]
-    B --> TB[TableWorkoutA]
-    C --> PH[Placeholder]
+    B --> TB[TableWorkoutB]
+    C --> TC[TableWorkoutC]
     W --> I[SmoothPageIndicator]
 ```
 
-> Observação: atualmente a `BWorkoutPage` reutiliza o `TableWorkoutA` (e não o `TableWorkoutB`). A página C ainda exibe um `Placeholder`.
+As páginas retornam apenas o conteúdo (`Column`) e são montadas dentro do `Scaffold` do `WrapperWidget`, que concentra a AppBar, o fundo, o `PageView` e o indicador.
 
 ---
 
@@ -135,32 +178,13 @@ flutter run -d linux      # Linux desktop
 flutter devices           # lista dispositivos disponíveis
 ```
 
-## ⚠️ Status e limitações
+### Análise estática
 
-Este é um projeto em estágio inicial. Itens já mapeados:
+```bash
+flutter analyze
+```
 
-- [x] Estrutura base do app e tema visual
-- [x] Navegação entre treinos com `PageView` + indicador
-- [x] Páginas A e B com layout montado
-- [x] Widgets reutilizáveis (título, subtítulo, pill, AppBar)
-- [ ] Página C funcional (hoje é um `Placeholder`)
-- [ ] Preencher as linhas das tabelas com os exercícios (`rows: []`)
-- [ ] Corrigir a página B para usar `TableWorkoutB`
-- [ ] Persistência de dados (local ou remota)
-- [ ] Registro de cargas por sessão de treino
-- [ ] Testes automatizados
-- [ ] Responsividade e ajustes de acessibilidade
-
----
-
-## 🗺️ Roadmap sugerido
-
-1. Popular as tabelas com os exercícios reais de cada treino.
-2. Implementar a `CWorkoutPage` seguindo o padrão das páginas A e B.
-3. Centralizar os dados dos treinos em modelos (`Workout`, `Exercise`) para evitar duplicação.
-4. Adicionar persistência local (ex.: `shared_preferences` ou `sqflite`) para registrar cargas.
-5. Criar testes de widget para as páginas e tabelas.
-6. Melhorar acessibilidade (semântica, contraste e tamanhos de fonte).
+O projeto está com **0 issues** no `flutter analyze`. As pastas de plataforma (`android`, `ios`, `web`, `windows`, `macos`, `linux`) são ignoradas pelo analisador, conforme `analysis_options.yaml`.
 
 ---
 
@@ -168,9 +192,14 @@ Este é um projeto em estágio inicial. Itens já mapeados:
 
 **José Jacsan** — [@JoseJacsanCode](https://github.com/JoseJacsanCode)
 
-## Licença
+Repositório: [github.com/JoseJacsanCode/exercise-app](https://github.com/JoseJacsanCode/exercise-app)
 
-[MIT License](https://github.com/JoseJacsanCode/exercise-app/blob/main/LICENSE)
+---
 
+## 📄 Licença
+
+Este projeto está licenciado sob a **MIT License**. Consulte o arquivo [LICENSE](https://github.com/JoseJacsanCode/exercise-app/blob/main/LICENSE) para mais detalhes.
+
+---
 
 <p align="center">Feito com Flutter 💙</p>
