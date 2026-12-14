@@ -15,7 +15,7 @@ class AWorkoutPage extends StatelessWidget {
         PillWidget(typeWorkout: 'TREINO A'),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: TitleWidget(title: 'Peito e Tríceps'),
+          child: TitleWidget(title: 'Pernas e Ombros'),
         ),
         SubtitleWidget(subTitle: '5 exercícios - cerca de 55 min'),
         SizedBox(height: 8),
